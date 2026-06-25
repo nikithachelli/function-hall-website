@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Elegance Hall - Premium Venue for Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <svg class="logo" viewBox="0 0 40 40" width="32" height="32">
+                    <path d="M20 2L28 6V18C28 26 20 34 20 34C20 34 12 26 12 18V6L20 2Z" fill="currentColor"/>
+                </svg>
+                <span class="brand-name">Grand Elegance</span>
+            </div>
+            <button class="menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-background" style="background: linear-gradient(135deg, #1B2D4D 0%, #2D4A6D 100%);">
+            <!-- Hero Image with SVG Illustration -->
+            <svg class="hero-illustration" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background building -->
+                <rect x="50" y="150" width="500" height="400" fill="rgba(212, 175, 55, 0.15)" rx="10"/>
+                <!-- Columns -->
+                <rect x="80" y="180" width="40" height="350" fill="rgba(232, 213, 196, 0.3)"/>
+                <rect x="180" y="180" width="40" height="350" fill="rgba(232, 213, 196, 0.3)"/>
+                <rect x="280" y="180" width="40" height="350" fill="rgba(232, 213, 196, 0.3)"/>
+                <rect x="380" y="180" width="40" height="350" fill="rgba(232, 213, 196, 0.3)"/>
+                <rect x="480" y="180" width="40" height="350" fill="rgba(232, 213, 196, 0.3)"/>
+                <!-- Chandelier -->
+                <circle cx="300" cy="200" r="30" fill="rgba(212, 175, 55, 0.4)"/>
+                <line x1="300" y1="230" x2="300" y2="280" stroke="rgba(212, 175, 55, 0.4)" stroke-width="3"/>
+                <!-- Decorative lights -->
+                <circle cx="150" cy="250" r="8" fill="rgba(212, 175, 55, 0.6)"/>
+                <circle cx="450" cy="280" r="8" fill="rgba(212, 175, 55, 0.6)"/>
+                <circle cx="200" cy="350" r="8" fill="rgba(212, 175, 55, 0.6)"/>
+                <!-- Tables illustration -->
+                <ellipse cx="250" cy="450" rx="60" ry="20" fill="rgba(183, 110, 121, 0.2)"/>
+                <ellipse cx="400" cy="480" rx="60" ry="20" fill="rgba(183, 110, 121, 0.2)"/>
+                <!-- Floral decoration -->
+                <g transform="translate(100, 150)">
+                    <circle cx="0" cy="0" r="15" fill="rgba(212, 175, 55, 0.3)"/>
+                    <circle cx="12" cy="8" r="8" fill="rgba(183, 110, 121, 0.3)"/>
+                    <circle cx="-12" cy="8" r="8" fill="rgba(183, 110, 121, 0.3)"/>
+                    <circle cx="0" cy="18" r="8" fill="rgba(212, 175, 55, 0.3)"/>
+                </g>
+                <!-- Right side decoration -->
+                <g transform="translate(750, 200)">
+                    <rect width="400" height="350" fill="rgba(232, 213, 196, 0.1)" rx="10"/>
+                    <circle cx="100" cy="80" r="40" fill="rgba(212, 175, 55, 0.2)"/>
+                    <circle cx="300" cy="150" r="50" fill="rgba(183, 110, 121, 0.15)"/>
+                    <path d="M50 250 Q100 200 150 250" stroke="rgba(212, 175, 55, 0.25)" stroke-width="3" fill="none"/>
+                    <path d="M250 280 Q300 230 350 280" stroke="rgba(183, 110, 121, 0.25)" stroke-width="3" fill="none"/>
+                </g>
+            </svg>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Your Perfect Event Awaits</h1>
+                <p class="hero-subtitle">Premium venue for weddings, corporate events, and celebrations</p>
+                <button class="btn btn-primary btn-large" onclick="scrollToSection('booking')">Book Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Booking Widget -->
+    <section id="booking" class="booking-widget">
+        <div class="container">
+            <div class="booking-card">
+                <h2>Check Availability</h2>
+                <form class="booking-form" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="event-date">Event Date</label>
+                        <input type="date" id="event-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guest-count">Guests</label>
+                        <select id="guest-count" required>
+                            <option value="">Select Count</option>
+                            <option value="50">50-100</option>
+                            <option value="100">100-200</option>
+                            <option value="200">200-300</option>
+                            <option value="300">300-500</option>
+                            <option value="500">500+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-type">Event Type</label>
+                        <select id="event-type" required>
+                            <option value="">Select Type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="reception">Reception</option>
+                            <option value="conference">Conference</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-block">Check Availability</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Premium Services</h2>
+            <p class="section-subtitle">Everything you need for an unforgettable event</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M12 2L2 7V12C2 19.7 12 22 12 22S22 19.7 22 12V7L12 2Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Flexible Spaces</h3>
+                    <p>Multiple halls designed to accommodate events of any size, from intimate gatherings to grand celebrations</p>
+                    <ul class="service-features">
+                        <li>5 customizable halls</li>
+                        <li>Seating: 50-500 guests</li>
+                        <li>14,000 sq. ft. total space</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22S22 17.52 22 12S17.52 2 12 2M12 20C7.59 20 4 16.41 4 12S7.59 4 12 4S20 7.59 20 12S16.41 20 12 20M15 12L11 8V16H15Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Catering Services</h3>
+                    <p>Award-winning culinary team offers diverse menu options with customizable packages</p>
+                    <ul class="service-features">
+                        <li>In-house chef</li>
+                        <li>Vegetarian & vegan options</li>
+                        <li>International cuisines</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M3 13H5V21H3ZM7 5H9V21H7ZM11 3H13V21H11ZM15 7H17V21H15ZM19 11H21V21H19Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Audio-Visual Setup</h3>
+                    <p>State-of-the-art sound systems, projectors, and lighting equipment for professional events</p>
+                    <ul class="service-features">
+                        <li>4K projection systems</li>
+                        <li>Professional sound stage</li>
+                        <li>LED lighting design</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M12 7C14.76 7 17 9.24 17 12S14.76 17 12 17S7 14.76 7 12S9.24 7 12 7M12 9C10.34 9 9 10.34 9 12S10.34 15 12 15S15 13.66 15 12S13.66 9 12 9Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Photography & Videography</h3>
+                    <p>Professional photography and videography packages to capture your special moments</p>
+                    <ul class="service-features">
+                        <li>Candid & posed shots</li>
+                        <li>4K video coverage</li>
+                        <li>Same-day editing available</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M13 12H7V14H13V12ZM17 5H5V3H17V5ZM17 13H5V11H17V13ZM19 21H3V19H19V21Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Event Planning</h3>
+                    <p>Expert planners to handle every detail and make your vision come to life</p>
+                    <ul class="service-features">
+                        <li>Full event coordination</li>
+                        <li>Vendor management</li>
+                        <li>Timeline & logistics</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22S22 17.52 22 12S17.52 2 12 2M12 4C16.41 4 20 7.59 20 12S16.41 20 12 20S4 16.41 4 12S7.59 4 12 4M13 7H11V13H17V11H13V7Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Flexible Timing</h3>
+                    <p>Extended hours and flexible scheduling options for your convenience</p>
+                    <ul class="service-features">
+                        <li>All-day bookings</li>
+                        <li>Setup & breakdown included</li>
+                        <li>Weather protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Grand Elegance</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-number">1000+</span>
+                    <p>Events Hosted</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-number">98%</span>
+                    <p>Client Satisfaction</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-number">15+</span>
+                    <p>Years Experience</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-number">50+</span>
+                    <p>Team Members</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-subtitle">See our beautiful venue in action</p>
+            
+            <div class="gallery-filters">
+                <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+                <button class="filter-btn" onclick="filterGallery('wedding')">Weddings</button>
+                <button class="filter-btn" onclick="filterGallery('corporate')">Corporate</button>
+                <button class="filter-btn" onclick="filterGallery('decor')">Decoration</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Wedding Reception -->
+                <div class="gallery-item" data-category="wedding">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E8D5C4;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#D4AF37;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad1)"/>
+                        <!-- Chandeliers -->
+                        <circle cx="100" cy="80" r="25" fill="rgba(212, 175, 55, 0.6)"/>
+                        <circle cx="300" cy="100" r="30" fill="rgba(212, 175, 55, 0.5)"/>
+                        <!-- Tables with decoration -->
+                        <ellipse cx="80" cy="250" rx="50" ry="20" fill="rgba(183, 110, 121, 0.4)"/>
+                        <ellipse cx="200" cy="280" rx="50" ry="20" fill="rgba(183, 110, 121, 0.4)"/>
+                        <ellipse cx="320" cy="260" rx="50" ry="20" fill="rgba(183, 110, 121, 0.4)"/>
+                        <!-- Flowers -->
+                        <g transform="translate(150, 150)">
+                            <circle cx="0" cy="0" r="12" fill="rgba(183, 110, 121, 0.8)"/>
+                            <circle cx="10" cy="6" r="6" fill="rgba(212, 175, 55, 0.7)"/>
+                            <circle cx="-10" cy="6" r="6" fill="rgba(212, 175, 55, 0.7)"/>
+                        </g>
+                        <!-- Guests silhouettes -->
+                        <circle cx="60" cy="320" r="8" fill="rgba(27, 45, 77, 0.5)"/>
+                        <circle cx="100" cy="330" r="8" fill="rgba(27, 45, 77, 0.5)"/>
+                        <circle cx="280" cy="340" r="8" fill="rgba(27, 45, 77, 0.5)"/>
+                        <!-- Light rays -->
+                        <line x1="100" y1="0" x2="100" y2="100" stroke="rgba(212, 175, 55, 0.2)" stroke-width="2"/>
+                        <line x1="300" y1="0" x2="300" y2="120" stroke="rgba(212, 175, 55, 0.2)" stroke-width="2"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Wedding Reception</p>
+                    </div>
+                </div>
+
+                <!-- Elegant Setup -->
+                <div class="gallery-item" data-category="wedding">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#F0E0D0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#E8D5C4;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad2)"/>
+                        <!-- Arch decoration -->
+                        <path d="M80 300 Q200 100 320 300" stroke="rgba(183, 110, 121, 0.8)" stroke-width="15" fill="none"/>
+                        <!-- Flowers on arch -->
+                        <circle cx="100" cy="270" r="12" fill="rgba(212, 175, 55, 0.9)"/>
+                        <circle cx="300" cy="270" r="12" fill="rgba(212, 175, 55, 0.9)"/>
+                        <circle cx="200" cy="140" r="15" fill="rgba(183, 110, 121, 0.9)"/>
+                        <!-- Candles -->
+                        <rect x="70" y="200" width="12" height="60" fill="rgba(232, 213, 196, 0.9)"/>
+                        <rect x="318" y="200" width="12" height="60" fill="rgba(232, 213, 196, 0.9)"/>
+                        <ellipse cx="76" cy="195" rx="8" ry="10" fill="rgba(212, 175, 55, 0.8)"/>
+                        <ellipse cx="324" cy="195" rx="8" ry="10" fill="rgba(212, 175, 55, 0.8)"/>
+                        <!-- Aisle -->
+                        <polygon points="200,350 190,250 210,250" fill="rgba(232, 213, 196, 0.5)"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Elegant Setup</p>
+                    </div>
+                </div>
+
+                <!-- Corporate Event -->
+                <div class="gallery-item" data-category="corporate">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3a5a7a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1B2D4D;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad3)"/>
+                        <!-- Stage -->
+                        <rect x="50" y="150" width="300" height="80" fill="rgba(212, 175, 55, 0.3)" rx="5"/>
+                        <!-- Podium -->
+                        <rect x="175" y="180" width="50" height="50" fill="rgba(212, 175, 55, 0.5)"/>
+                        <!-- Screen/Projection -->
+                        <rect x="80" y="80" width="240" height="60" fill="rgba(212, 175, 55, 0.2)" rx="3"/>
+                        <!-- Audience seats -->
+                        <circle cx="80" cy="280" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="120" cy="290" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="160" cy="295" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="240" cy="295" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="280" cy="290" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="320" cy="280" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <!-- Lights -->
+                        <circle cx="100" cy="30" r="5" fill="rgba(212, 175, 55, 0.7)"/>
+                        <circle cx="200" cy="20" r="5" fill="rgba(212, 175, 55, 0.7)"/>
+                        <circle cx="300" cy="30" r="5" fill="rgba(212, 175, 55, 0.7)"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Corporate Event</p>
+                    </div>
+                </div>
+
+                <!-- Venue Decoration -->
+                <div class="gallery-item" data-category="decor">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E8D5C4;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#D4AF37;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad4)"/>
+                        <!-- Floral arrangements -->
+                        <g transform="translate(100, 100)">
+                            <circle cx="0" cy="0" r="20" fill="rgba(183, 110, 121, 0.9)"/>
+                            <circle cx="15" cy="10" r="12" fill="rgba(212, 175, 55, 0.8)"/>
+                            <circle cx="-15" cy="10" r="12" fill="rgba(212, 175, 55, 0.8)"/>
+                            <circle cx="0" cy="25" r="10" fill="rgba(183, 110, 121, 0.8)"/>
+                            <line x1="0" y1="25" x2="0" y2="50" stroke="rgba(100, 120, 80, 0.7)" stroke-width="3"/>
+                        </g>
+                        <!-- Hanging decoration -->
+                        <g transform="translate(300, 80)">
+                            <circle cx="0" cy="0" r="18" fill="rgba(183, 110, 121, 0.85)"/>
+                            <circle cx="12" cy="8" r="10" fill="rgba(212, 175, 55, 0.8)"/>
+                            <circle cx="-12" cy="8" r="10" fill="rgba(212, 175, 55, 0.8)"/>
+                            <line x1="0" y1="18" x2="0" y2="60" stroke="rgba(212, 175, 55, 0.6)" stroke-width="2"/>
+                        </g>
+                        <!-- Decorative ribbons -->
+                        <path d="M50 200 Q100 150 150 200" stroke="rgba(212, 175, 55, 0.7)" stroke-width="4" fill="none"/>
+                        <path d="M250 200 Q300 150 350 200" stroke="rgba(212, 175, 55, 0.7)" stroke-width="4" fill="none"/>
+                        <!-- Centerpiece on table -->
+                        <ellipse cx="200" cy="320" rx="60" ry="20" fill="rgba(183, 110, 121, 0.3)"/>
+                        <circle cx="200" cy="290" r="15" fill="rgba(183, 110, 121, 0.7)"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Venue Decoration</p>
+                    </div>
+                </div>
+
+                <!-- Conference Setup -->
+                <div class="gallery-item" data-category="corporate">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#5a7b9a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#3a5a7a;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad5)"/>
+                        <!-- Long tables -->
+                        <rect x="30" y="120" width="340" height="40" fill="rgba(212, 175, 55, 0.25)" rx="3"/>
+                        <rect x="30" y="200" width="340" height="40" fill="rgba(212, 175, 55, 0.25)" rx="3"/>
+                        <!-- Place settings -->
+                        <circle cx="60" cy="140" r="4" fill="rgba(232, 213, 196, 0.6)"/>
+                        <circle cx="120" cy="140" r="4" fill="rgba(232, 213, 196, 0.6)"/>
+                        <circle cx="180" cy="140" r="4" fill="rgba(232, 213, 196, 0.6)"/>
+                        <circle cx="240" cy="140" r="4" fill="rgba(232, 213, 196, 0.6)"/>
+                        <circle cx="300" cy="140" r="4" fill="rgba(232, 213, 196, 0.6)"/>
+                        <circle cx="360" cy="140" r="4" fill="rgba(232, 213, 196, 0.6)"/>
+                        <!-- Head table -->
+                        <rect x="100" y="280" width="200" height="35" fill="rgba(212, 175, 55, 0.35)" rx="3"/>
+                        <!-- Screen at back -->
+                        <rect x="50" y="20" width="300" height="70" fill="rgba(212, 175, 55, 0.15)" rx="5"/>
+                        <!-- Name plates -->
+                        <rect x="55" y="137" width="20" height="6" fill="rgba(232, 213, 196, 0.4)"/>
+                        <rect x="115" y="137" width="20" height="6" fill="rgba(232, 213, 196, 0.4)"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Conference Setup</p>
+                    </div>
+                </div>
+
+                <!-- Intimate Gathering -->
+                <div class="gallery-item" data-category="wedding">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad6" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#F0E0D0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#E8D5C4;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad6)"/>
+                        <!-- Intimate seating -->
+                        <ellipse cx="130" cy="200" rx="45" ry="18" fill="rgba(183, 110, 121, 0.35)"/>
+                        <ellipse cx="270" cy="240" rx="45" ry="18" fill="rgba(183, 110, 121, 0.35)"/>
+                        <!-- Centerpiece flowers -->
+                        <circle cx="130" cy="180" r="14" fill="rgba(183, 110, 121, 0.7)"/>
+                        <circle cx="270" cy="215" r="14" fill="rgba(183, 110, 121, 0.7)"/>
+                        <!-- Candles -->
+                        <rect x="160" y="280" width="8" height="40" fill="rgba(232, 213, 196, 0.8)"/>
+                        <rect x="232" y="280" width="8" height="40" fill="rgba(232, 213, 196, 0.8)"/>
+                        <ellipse cx="164" cy="278" rx="6" ry="8" fill="rgba(212, 175, 55, 0.7)"/>
+                        <ellipse cx="236" cy="278" rx="6" ry="8" fill="rgba(212, 175, 55, 0.7)"/>
+                        <!-- Intimate lighting -->
+                        <circle cx="50" cy="60" r="25" fill="rgba(212, 175, 55, 0.2)"/>
+                        <circle cx="350" cy="80" r="20" fill="rgba(212, 175, 55, 0.15)"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Intimate Gathering</p>
+                    </div>
+                </div>
+
+                <!-- Floral Arrangements -->
+                <div class="gallery-item" data-category="decor">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad7" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#D4A5A5;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#B76E79;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad7)"/>
+                        <!-- Main flower vase -->
+                        <path d="M150 350 L140 300 L160 250 L170 300 Z" fill="rgba(212, 175, 55, 0.4)"/>
+                        <ellipse cx="160" cy="350" rx="25" ry="8" fill="rgba(212, 175, 55, 0.3)"/>
+                        <!-- Flowers -->
+                        <circle cx="140" cy="200" r="18" fill="rgba(183, 110, 121, 0.9)"/>
+                        <circle cx="180" cy="180" r="18" fill="rgba(212, 175, 55, 0.85)"/>
+                        <circle cx="160" cy="150" r="18" fill="rgba(183, 110, 121, 0.85)"/>
+                        <circle cx="130" cy="160" r="15" fill="rgba(212, 175, 55, 0.8)"/>
+                        <circle cx="190" cy="220" r="15" fill="rgba(212, 175, 55, 0.8)"/>
+                        <!-- Side arrangements -->
+                        <g transform="translate(270, 120)">
+                            <circle cx="0" cy="0" r="12" fill="rgba(212, 175, 55, 0.8)"/>
+                            <circle cx="10" cy="5" r="8" fill="rgba(183, 110, 121, 0.8)"/>
+                            <circle cx="-10" cy="5" r="8" fill="rgba(183, 110, 121, 0.8)"/>
+                            <line x1="0" y1="12" x2="0" y2="40" stroke="rgba(100, 120, 80, 0.6)" stroke-width="2"/>
+                        </g>
+                        <!-- Decorative leaves -->
+                        <path d="M145 250 Q140 240 135 250" stroke="rgba(100, 120, 80, 0.7)" stroke-width="2" fill="none"/>
+                        <path d="M175 240 Q180 230 185 240" stroke="rgba(100, 120, 80, 0.7)" stroke-width="2" fill="none"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Floral Arrangements</p>
+                    </div>
+                </div>
+
+                <!-- Business Dinner -->
+                <div class="gallery-item" data-category="corporate">
+                    <svg class="gallery-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad8" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#2D4A6D;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1B2D4D;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#grad8)"/>
+                        <!-- Dining tables -->
+                        <circle cx="120" cy="180" r="40" fill="rgba(212, 175, 55, 0.25)"/>
+                        <circle cx="280" cy="200" r="40" fill="rgba(212, 175, 55, 0.25)"/>
+                        <!-- Place settings -->
+                        <circle cx="110" cy="170" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="130" cy="170" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="270" cy="190" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <circle cx="290" cy="190" r="6" fill="rgba(232, 213, 196, 0.5)"/>
+                        <!-- Centerpieces -->
+                        <circle cx="120" cy="160" r="10" fill="rgba(183, 110, 121, 0.6)"/>
+                        <circle cx="280" cy="180" r="10" fill="rgba(183, 110, 121, 0.6)"/>
+                        <!-- Ambient lighting -->
+                        <circle cx="80" cy="80" r="30" fill="rgba(212, 175, 55, 0.15)"/>
+                        <circle cx="320" cy="100" r="35" fill="rgba(212, 175, 55, 0.12)"/>
+                        <!-- Wine glasses -->
+                        <path d="M105 150 L105 140 L100 135 L110 135 L105 140" fill="rgba(232, 213, 196, 0.4)" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1"/>
+                        <path d="M125 150 L125 140 L120 135 L130 135 L125 140" fill="rgba(232, 213, 196, 0.4)" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1"/>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <p>Business Dinner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Transparent Pricing</h2>
+            <p class="section-subtitle">Competitive rates for premium service</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-badge">Popular</div>
+                    <h3>Intimate</h3>
+                    <p class="pricing-capacity">Up to 100 guests</p>
+                    <div class="pricing-price">
+                        <span class="currency">₹</span>
+                        <span class="amount">50,000</span>
+                        <span class="period">/per day</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Hall rental</li>
+                        <li>✓ Basic decor</li>
+                        <li>✓ Table & chairs</li>
+                        <li>✓ Basic lighting</li>
+                        <li>✗ Catering</li>
+                        <li>✗ AV equipment</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block" onclick="selectPackage('Intimate')">Select Plan</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge featured-badge">Best Value</div>
+                    <h3>Standard</h3>
+                    <p class="pricing-capacity">Up to 300 guests</p>
+                    <div class="pricing-price">
+                        <span class="currency">₹</span>
+                        <span class="amount">1,25,000</span>
+                        <span class="period">/per day</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Hall rental</li>
+                        <li>✓ Premium decor</li>
+                        <li>✓ Table & chairs</li>
+                        <li>✓ Professional lighting</li>
+                        <li>✓ Basic catering setup</li>
+                        <li>✓ Sound system</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block" onclick="selectPackage('Standard')">Select Plan</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-badge">Premium</div>
+                    <h3>Luxury</h3>
+                    <p class="pricing-capacity">Up to 500 guests</p>
+                    <div class="pricing-price">
+                        <span class="currency">₹</span>
+                        <span class="amount">2,50,000</span>
+                        <span class="period">/per day</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ All spaces rental</li>
+                        <li>✓ Luxury decor</li>
+                        <li>✓ Premium furniture</li>
+                        <li>✓ Full AV setup</li>
+                        <li>✓ Catering included</li>
+                        <li>✓ Dedicated coordinator</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block" onclick="selectPackage('Luxury')">Select Plan</button>
+                </div>
+            </div>
+
+            <div class="pricing-note">
+                <p>*Prices subject to GST | Customized packages available | Early booking discounts</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">Real stories from real clients</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Grand Elegance transformed our wedding day into a fairy tale. The attention to detail was impeccable, and the staff went above and beyond to make everything perfect. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #D4AF37, #E8D5C4);">AR</div>
+                        <div>
+                            <p class="author-name">Anjali Rajput</p>
+                            <p class="author-event">Wedding • June 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"We hosted our corporate conference here and were amazed by the infrastructure and hospitality. The venue is sophisticated, the AV team is top-notch, and the catering was exceptional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #1B2D4D, #3a5a7a);">RK</div>
+                        <div>
+                            <p class="author-name">Rajesh Kumar</p>
+                            <p class="author-event">Corporate Event • April 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"My daughter's engagement party was absolutely stunning. The team coordinated everything seamlessly, and our guests are still talking about how beautiful everything was. Thank you!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #B76E79, #D4A5A5);">PM</div>
+                        <div>
+                            <p class="author-name">Priya Mehta</p>
+                            <p class="author-event">Engagement • February 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Best decision ever! The venue is pristine, the staff is courteous, and the pricing is fair. From booking to execution, everything was smooth. Highly satisfied with our experience."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #D4AF37, #C9A961);">SK</div>
+                        <div>
+                            <p class="author-name">Sunita Kapoor</p>
+                            <p class="author-event">Birthday Party • May 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>Ready to plan your perfect event? Contact us today!</p>
+                    
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22S22 17.52 22 12S17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12S7.59 4 12 4S20 7.59 20 12S16.41 20 12 20ZM12.5 7H11V13H17V11.5H12.5V7Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Hours</p>
+                                <p>Mon-Sun: 10 AM - 10 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M19 19H5V5H19M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Address</p>
+                                <p>123 Grand Avenue, Hyderabad, AP 500001</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M17 10.5V7C17 6.45 16.55 6 16 6H4C3.45 6 3 6.45 3 7V10.5M17 10.5C17.8 10.5 18.5 11.1 18.78 11.9M17 10.5H7M7 10.5C6.2 10.5 5.5 11.1 5.22 11.9M3 10.5H7V18C7 18.55 7.45 19 8 19H15C15.55 19 16 18.55 16 18V10.5" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Phone</p>
+                                <p>+91 40-1234 5678</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M19 4H5C3.9 4 3 4.9 3 6V18C3 19.1 3.9 20 5 20H19C20.1 20 21 19.1 21 18V6C21 4.9 20.1 4 19 4ZM19 6L12 11L5 6H19ZM19 18H5V8L12 13L19 8V18Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Email</p>
+                                <p>info@grandelegance.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-btn" title="Facebook">f</a>
+                        <a href="#" class="social-btn" title="Instagram">📷</a>
+                        <a href="#" class="social-btn" title="Twitter">𝕏</a>
+                        <a href="#" class="social-btn" title="LinkedIn">in</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleContactForm(event)">
+                    <h3>Send us a Message</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-details">Event Details</label>
+                        <textarea id="event-details" rows="5" required placeholder="Tell us about your event..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Grand Elegance</h4>
+                    <p>Creating unforgettable moments since 2009.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#cancellation">Cancellation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Grand Elegance Hall. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
